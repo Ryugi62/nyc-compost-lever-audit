@@ -1,2 +1,6 @@
 run_date,data_through,lever,test,n,effect,uncertainty,verdict,prereg,result
 2026-11-26,2026-09,fines,"DiD own pre-trend removed, placebo year (fixed Apr-Sep window)",21,"+0.44% per 1 violation/1,000 units",p 0.1615 · May.. +0.62% p 0.0660,WEAK,prereg/2026-11-26-did-placebo.md,results/2026-11-26-did-placebo.txt
+2026-12-03,2026-10,fines,naive post vs year before,21,"-0.48% per 1 violation/1,000 units",p 0.0007,looks harmful,prereg/2026-12-03-monthly-ledger.md,results/2026-12-03-ledger-through-2026-10.txt
+2026-12-03,2026-10,fines,"DiD own pre-trend removed, placebo year",21,"+0.51% per 1 violation/1,000 units",p 0.1041 · May.. +0.67% p 0.0465,WEAK,prereg/2026-12-03-monthly-ledger.md,results/2026-12-03-ledger-through-2026-10.txt
+2026-12-03,2026-10,fines,same-month two-way FE 2024-10..2026-10,59,"-0.0028 pp compost share per 1 violation/1,000 units","95% CI [-0.0268, +0.0237]",not detected,prereg/2026-12-03-monthly-ledger.md,results/2026-12-03-ledger-through-2026-10.txt
+2026-12-03,2026-10,school_collection,pickup start SY2025-26 vs same-borough controls,7,-1.8% household compost tons (Oct-Jun),p 0.7678 vs 40 controls,not detected,prereg/2026-12-03-monthly-ledger.md,results/2026-12-03-ledger-through-2026-10.txt

@@ -1,0 +1,7 @@
+# Ledger run 2026-12-03 · pre-registration prereg/2026-12-03-monthly-ledger.md
+data_through 2026-10 · post window 2026-04..2026-10 · sample 21 districts
+fines | naive post vs year before | n 21 | -0.48% per 1 violation/1,000 units | p 0.0007 | looks harmful
+fines | DiD own pre-trend removed, placebo year | n 21 | +0.51% per 1 violation/1,000 units | p 0.1041 · May.. +0.67% p 0.0465 | WEAK
+fines | same-month two-way FE 2024-10..2026-10 | n 59 | -0.0028 pp compost share per 1 violation/1,000 units | 95% CI [-0.0268, +0.0237] | not detected
+school_collection | pickup start SY2025-26 vs same-borough controls | n 7 | -1.8% household compost tons (Oct-Jun) | p 0.7678 vs 40 controls | not detected
+elapsed 1.11 s (excluding download)
