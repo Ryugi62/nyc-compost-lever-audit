@@ -73,13 +73,19 @@ def pct(b):
     return 100 * (math.exp(b) - 1)
 
 
-def compute(inp, through=None):
-    L = through or latest_common_month(inp.tot)
-    W, W5 = rolling_windows("2026-04", L), rolling_windows("2026-05", L)
+def fines_sample(inp, L, post):
+    """Registered 21-district rule (compost tons > 0 every month 2023-04..09) and fine intensity
+    (violations in the post window per 1,000 residential units)."""
     base = months(2023, 4, 6)
     sample = sorted(c for c in inp.org if inp.units.get(c, 0) > 0 and L in inp.tot[c]
                     and all(inp.org[c].get(m, 0) > 0 for m in base))
-    x = {c: 1000 * sum(inp.vio[(c, m)] for m in W[0]) / inp.units[c] for c in sample}
+    return sample, {c: 1000 * sum(inp.vio[(c, m)] for m in post) / inp.units[c] for c in sample}
+
+
+def compute(inp, through=None):
+    L = through or latest_common_month(inp.tot)
+    W, W5 = rolling_windows("2026-04", L), rolling_windows("2026-05", L)
+    sample, x = fines_sample(inp, L, W[0])
     grp = {c: inp.boro[c] for c in sample}
     rows, log = [], [f"data_through {L} · post window {W[0][0]}..{W[0][-1]} · sample {len(sample)} districts"]
 
