@@ -25,3 +25,15 @@ def push_times_from_events(events):
         for s in shas:
             out[s] = min(out.get(s, t), t)
     return out
+
+
+def push_times_from_activity(activity):
+    """GitHub repo activity API -> {head sha after push: server push time (UTC, naive)}.
+    Counts ordinary pushes and branch creation; force pushes are ignored (they can rewrite history)."""
+    out = {}
+    for a in activity:
+        if a.get("activity_type") not in ("push", "branch_creation"):
+            continue
+        t = dt.datetime.strptime(a["timestamp"], "%Y-%m-%dT%H:%M:%SZ")
+        out[a["after"]] = min(out.get(a["after"], t), t)
+    return out

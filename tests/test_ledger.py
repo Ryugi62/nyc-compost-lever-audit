@@ -8,7 +8,7 @@ import unittest
 
 from audit.core import (interval_verdict, latest_common_month, rolling_windows, school_effect, school_groups,
                         twfe, twfe_bootstrap)
-from audit.prereg import order_problems, push_times_from_events
+from audit.prereg import order_problems, push_times_from_activity, push_times_from_events
 from audit import ledger as L
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -87,6 +87,16 @@ class PreregTests(unittest.TestCase):
                "payload": {"head": "42a58d6abc", "commits": [{"sha": "42a58d6abc"}]}},
               {"type": "WatchEvent", "created_at": "2026-11-26T00:00:00Z", "payload": {}}]
         self.assertEqual(push_times_from_events(ev), {"42a58d6abc": dt.datetime(2026, 11, 25, 22, 2, 30)})
+
+    def test_push_times_from_activity_include_branch_creation(self):
+        # The public events API omits the first push (CreateEvent) and lags hours; the activity API lists every push.
+        act = [{"timestamp": "2026-11-25T22:28:46Z", "activity_type": "push", "before": "42a58d6", "after": "4e5be82"},
+               {"timestamp": "2026-11-25T22:02:44Z", "activity_type": "branch_creation", "before": "0" * 40,
+                "after": "42a58d6"},
+               {"timestamp": "2026-11-26T00:00:00Z", "activity_type": "force_push", "before": "4e5be82",
+                "after": "deadbee"}]
+        self.assertEqual(push_times_from_activity(act), {"42a58d6": dt.datetime(2026, 11, 25, 22, 2, 44),
+                                                         "4e5be82": dt.datetime(2026, 11, 25, 22, 28, 46)})
 
     def test_this_repo_registered_before_first_result(self):
         if not os.path.isdir(os.path.join(REPO, ".git")):

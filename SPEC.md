@@ -19,7 +19,7 @@ no code change.
 2. `python3 -m audit.ledger data` writes 4 ledger rows in ≤ 5 s on a laptop (excluding download).
 3. A new DSNY month changes `data_through` and the rows with **zero code change**.
 4. `python3 -m audit.check_prereg` exits 0 only if, for every ledger row, the prereg file was committed before the
-   result file (git), and with `--github`, pushed before it (GitHub public events API, server time).
+   result file (git), and with `--github`, pushed before it (GitHub repo activity API, server time — includes the branch-creation push).
 5. ≥ 10 unit tests pass: `python3 -m unittest discover -s tests -t .`
 
 ## Behaviour (Given / When / Then)

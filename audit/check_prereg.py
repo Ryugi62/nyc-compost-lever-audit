@@ -1,6 +1,7 @@
 """Check that every ledger row's pre-registration was published before its result.
 Usage: python3 -m audit.check_prereg [--github owner/repo]
-Default uses git commit times; --github uses GitHub server-side push times (public events API, no key)."""
+Default uses git commit times; --github uses GitHub server-side push times (repo activity API, no key).
+The public events API is not used: it omits the branch-creation push and can lag by hours."""
 import csv
 import datetime as dt
 import json
@@ -9,7 +10,7 @@ import subprocess
 import sys
 import urllib.request
 
-from audit.prereg import order_problems, push_times_from_events
+from audit.prereg import order_problems, push_times_from_activity
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -33,8 +34,9 @@ def git_first_commit_times(repo, paths):
 
 
 def github_push_times(repo, slug, paths):
-    events = json.load(urllib.request.urlopen(f"https://api.github.com/repos/{slug}/events?per_page=100", timeout=30))
-    pushes = sorted((t, s) for s, t in push_times_from_events(events).items())
+    url = f"https://api.github.com/repos/{slug}/activity?per_page=100"
+    activity = json.load(urllib.request.urlopen(url, timeout=30))
+    pushes = sorted((t, s) for s, t in push_times_from_activity(activity).items())
     t = {}
     for p in paths:
         fc = first_commit(repo, p)
