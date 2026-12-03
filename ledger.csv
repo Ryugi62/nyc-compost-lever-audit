@@ -1,0 +1,2 @@
+run_date,data_through,lever,test,n,effect,uncertainty,verdict,prereg,result
+2026-11-26,2026-09,fines,"DiD own pre-trend removed, placebo year (fixed Apr-Sep window)",21,"+0.44% per 1 violation/1,000 units",p 0.1615 · May.. +0.62% p 0.0660,WEAK,prereg/2026-11-26-did-placebo.md,results/2026-11-26-did-placebo.txt
