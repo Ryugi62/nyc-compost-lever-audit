@@ -68,7 +68,7 @@ estimators (pure functions); `audit/ledger.py` finds the latest month present fo
 the post window to it, and appends rows to `ledger.csv` in about 1 s. `audit/check_prereg.py` asks GitHub's repository
 activity API for server-side push times and fails if any result was pushed before its pre-registration.
 `audit/check_claims.py` recomputes every number in this write-up from the ledger and the bundled inputs and fails on
-any difference. 28 tests.
+any difference. 29 tests.
 
 ## Challenges
 
@@ -115,7 +115,7 @@ about 17%. Saying that out loud is part of the result.
 git clone https://github.com/Ryugi62/nyc-compost-lever-audit && cd nyc-compost-lever-audit
 python3 -m audit.ledger data --no-write     # 4 rows from the bundled inputs, about 1 s
 python3 -m audit.check_claims               # every number above, recomputed
-python3 -m unittest discover -s tests -t .  # 28 tests
+python3 -m unittest discover -s tests -t .  # 29 tests
 ```
 
 **Limits.** District-level observational data. Rows 1–2 use 21 districts (14 in Queens; one Bronx district has no

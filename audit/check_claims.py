@@ -54,8 +54,11 @@ def check(repo):
     claims = expected_claims(rows, violation_total(oath, "2026-04", through))
     claims.update(_scale_claims(repo, rows, through, oath))
     tests_dir = os.path.join(repo, "tests")
-    n_tests = sum(open(os.path.join(tests_dir, f), encoding="utf-8").read().count("    def test_")
-                  for f in os.listdir(tests_dir) if f.startswith("test_") and f.endswith(".py"))
+    n_tests = 0
+    for name in os.listdir(tests_dir):
+        if name.startswith("test_") and name.endswith(".py"):
+            with open(os.path.join(tests_dir, name), encoding="utf-8") as f:
+                n_tests += f.read().count("    def test_")
     claims["n_tests"] = f"{n_tests} tests"
     problems = []
     for name, keys in DOCS.items():

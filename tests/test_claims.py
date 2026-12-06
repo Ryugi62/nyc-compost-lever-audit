@@ -72,6 +72,16 @@ class ClaimTests(unittest.TestCase):
         problems = check(REPO)
         self.assertEqual(problems, [], "\n".join(problems))
 
+    def test_check_leaves_no_file_open(self):
+        import gc
+        import warnings
+        from audit.check_claims import check
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always", ResourceWarning)
+            check(REPO)
+            gc.collect()
+        self.assertEqual([w for w in caught if issubclass(w.category, ResourceWarning)], [])
+
 
 if __name__ == "__main__":
     unittest.main()
