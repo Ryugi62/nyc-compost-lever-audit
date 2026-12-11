@@ -68,7 +68,9 @@ estimators (pure functions); `audit/ledger.py` finds the latest month present fo
 the post window to it, and appends rows to `ledger.csv` in about 1 s. `audit/check_prereg.py` asks GitHub's repository
 activity API for server-side push times and fails if any result was pushed before its pre-registration.
 `audit/check_claims.py` recomputes every number in this write-up from the ledger and the bundled inputs and fails on
-any difference. 29 tests.
+any difference. `audit/brief.py` generates a 1-page printable HTML Council budget brief (`docs/index.html`, hosted at
+`https://ryugi62.github.io/nyc-compost-lever-audit/`) directly from `ledger.csv` so non-technical Council staff can read
+the verdicts without cloning the repo. 33 tests.
 
 ## Challenges
 
@@ -80,8 +82,9 @@ any difference. 29 tests.
 
 ## Accomplishments
 
-- Two pre-registrations, each pushed before its result (2.5 hours ahead for the monthly ledger), checked by
-  `python3 -m audit.check_prereg --github Ryugi62/nyc-compost-lever-audit` → OK.
+- Two pre-registrations, each pushed before its result (GitHub activity API push timestamps: 26 min ahead for the 11/26
+  run; 9h 54m ahead of the result push — 2.5 hours ahead of the local calculation timestamp — for the 12/03 monthly
+  ledger), checked by `python3 -m audit.check_prereg --github Ryugi62/nyc-compost-lever-audit` → OK.
 - Written forecasts for the October run: row 2 WEAK (50%), row 3 not detected (85%), row 4 unchanged (95%) — all three
   matched. Three forecasts are a calibration log, not a skill claim.
 
@@ -114,8 +117,9 @@ about 17%. Saying that out loud is part of the result.
 ```
 git clone https://github.com/Ryugi62/nyc-compost-lever-audit && cd nyc-compost-lever-audit
 python3 -m audit.ledger data --no-write     # 4 rows from the bundled inputs, about 1 s
-python3 -m audit.check_claims               # every number above, recomputed
-python3 -m unittest discover -s tests -t .  # 29 tests
+python3 -m audit.brief                      # regenerates the 1-page HTML brief (docs/index.html)
+python3 -m audit.check_claims               # every number above (and in docs/index.html), recomputed
+python3 -m unittest discover -s tests -t .  # 33 tests
 ```
 
 **Limits.** District-level observational data. Rows 1–2 use 21 districts (14 in Queens; one Bronx district has no

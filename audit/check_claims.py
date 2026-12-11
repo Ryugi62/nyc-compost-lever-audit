@@ -12,7 +12,11 @@ from audit.claims import (at_median, expected_claims, internal_traces, match_sha
 from audit.core import rolling_windows
 from audit.ledger import BM, _open, fines_sample, load_inputs
 
-DOCS = {"SUBMISSION.md": None, "README.md": ["data_through", "did_effect", "did_p", "violations"]}
+DOCS = {
+    "SUBMISSION.md": None,
+    "README.md": ["data_through", "did_effect", "did_p", "violations"],
+    "docs/index.html": ["data_through", "naive_effect", "did_effect", "did_p", "school_effect", "school_p"],
+}
 OATH = "data/oath-organics-blk-month.json"
 
 
